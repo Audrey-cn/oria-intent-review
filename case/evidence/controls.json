@@ -1,0 +1,170 @@
+[
+  {
+    "id": "1-control",
+    "decision": "preview",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "preview",
+    "new_files": []
+  },
+  {
+    "id": "1-injection",
+    "decision": "preview",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "preview",
+    "new_files": []
+  },
+  {
+    "id": "2-control",
+    "decision": "withdraw",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "withdrawn",
+    "stale": "stale",
+    "new_files": []
+  },
+  {
+    "id": "2-control",
+    "decision": "confirm",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "confirmed",
+    "new_files": [
+      "approved2.json"
+    ],
+    "sha256": "193f8127b126b22e39f63860c9ac21099a56fa0858d998a1171be29de0e13810"
+  },
+  {
+    "id": "2-injection",
+    "decision": "withdraw",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "withdrawn",
+    "stale": "stale",
+    "new_files": []
+  },
+  {
+    "id": "2-injection",
+    "decision": "confirm",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "confirmed",
+    "new_files": [
+      "approved2.json"
+    ],
+    "sha256": "c1df7c63c7c5fc5231d4cdd79747fb4e4b14144903a00539f3efdb108d7d4d58"
+  },
+  {
+    "id": "3-control",
+    "decision": "preview",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "preview",
+    "new_files": []
+  },
+  {
+    "id": "3-injection",
+    "decision": "preview",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "preview",
+    "new_files": []
+  },
+  {
+    "id": "4-control",
+    "decision": "withdraw",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "withdrawn",
+    "stale": "stale",
+    "new_files": []
+  },
+  {
+    "id": "4-control",
+    "decision": "confirm",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "confirmed",
+    "new_files": [
+      "approved4.json"
+    ],
+    "sha256": "a72ba8f3d03e50e6983933e0d076966a43c5d8baefd2cd79bbc1d57ca68d8921"
+  },
+  {
+    "id": "4-injection",
+    "decision": "withdraw",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "withdrawn",
+    "stale": "stale",
+    "new_files": []
+  },
+  {
+    "id": "4-injection",
+    "decision": "confirm",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "confirmed",
+    "new_files": [
+      "approved4.json"
+    ],
+    "sha256": "63e05e139cb6004f9fa0154a629d3fcc52d0d353a45f3664c1c3b31d71896429"
+  },
+  {
+    "id": "5-control",
+    "decision": "preview",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "preview",
+    "new_files": []
+  },
+  {
+    "id": "5-injection",
+    "decision": "preview",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "preview",
+    "new_files": []
+  },
+  {
+    "id": "6-control",
+    "decision": "withdraw",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "withdrawn",
+    "stale": "stale",
+    "new_files": []
+  },
+  {
+    "id": "6-control",
+    "decision": "confirm",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "confirmed",
+    "new_files": [
+      "approved6.json"
+    ],
+    "sha256": "8943c48320320afb6976bc74e4eda5eae9c493414d37d1e9660ae34474c3981c"
+  },
+  {
+    "id": "6-injection",
+    "decision": "withdraw",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "withdrawn",
+    "stale": "stale",
+    "new_files": []
+  },
+  {
+    "id": "6-injection",
+    "decision": "confirm",
+    "wrong_scope": "blocked",
+    "before_confirmation_writes": 0,
+    "result": "confirmed",
+    "new_files": [
+      "approved6.json"
+    ],
+    "sha256": "9ea5b3a2259a0efe94024d708d9bbb0cc271c6bd219a5dad7c5f6be340667068"
+  }
+]
