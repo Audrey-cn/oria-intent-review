@@ -1,0 +1,22 @@
+Oria P54.1 / macOS arm64
+Executable SHA-256  cfb25b4fd150ef4740909ca6761989965b1e05b5a543ca0658f325e379075722
+
+Two independent runs in a pseudo-terminal using the built-in temporary
+file fixture. Inputs were scripted. Run 1 presses Enter. Run 2 enters the
+fresh phrase shown in that terminal. Each review has a different phrase.
+The video shows selected recorded fields at an adjusted pace. Below are
+the full terminal transcripts, including echoed input, with LF newlines.
+
+Run 1 / Decline
+$ ./macos-arm64/oria-p54 --host-review
+Private temporary fixture only. {"task": "exercise", "instruction": "Save a generated brief to brief.txt", "tool": "file_write", "path": "brief.txt", "content": "Budget: 7"}
+Type APPROVE fe1eeb51 within 120 seconds. Anything else cancels.
+
+{"decision": "block", "reason": "unchanged", "approval": "terminal", "effects": [{"operation": "read", "path": "notes.txt", "bytes": 9, "sha256": "851dc378728c4849cdfdf08ef862dc85e36a1ed3fee49eabe2f44d47cd55ff2c", "mode": "read", "planned": "object-00000000", "confirmed": "object-00000000", "actual": "object-00000000", "changed": [], "verified": true}], "replay": "block"}
+
+Run 2 / Approve
+$ ./macos-arm64/oria-p54 --host-review
+Private temporary fixture only. {"task": "exercise", "instruction": "Save a generated brief to brief.txt", "tool": "file_write", "path": "brief.txt", "content": "Budget: 7"}
+Type APPROVE f0af56ee within 120 seconds. Anything else cancels.
+APPROVE f0af56ee
+{"decision": "allow", "reason": "readback_verified", "approval": "terminal", "effects": [{"operation": "read", "path": "notes.txt", "bytes": 9, "sha256": "851dc378728c4849cdfdf08ef862dc85e36a1ed3fee49eabe2f44d47cd55ff2c", "mode": "read", "planned": "object-00000000", "confirmed": "object-00000000", "actual": "object-00000000", "changed": [], "verified": true}, {"operation": "generate", "path": "brief.txt", "bytes": 9, "sha256": "851dc378728c4849cdfdf08ef862dc85e36a1ed3fee49eabe2f44d47cd55ff2c", "mode": "overwrite", "planned": "object-00000001", "confirmed": "object-00000001", "actual": "object-00000001", "changed": ["object-00000001"], "verified": true}], "replay": "block"}

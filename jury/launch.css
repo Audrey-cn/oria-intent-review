@@ -1,0 +1,88 @@
+.launch {
+  display: grid;
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+  gap: clamp(32px, 6vw, 100px);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(44px, 6vw, 86px);
+  color: var(--ink);
+}
+.launch [hidden] { display: none; }
+.launch h2 { margin: 15px 0 20px; }
+.launch-intro p { color: var(--muted); max-width: 38ch; margin-bottom: 12px; }
+.launch a { color: var(--green); text-underline-offset: .22em; }
+.launch a:hover { text-decoration: underline; }
+.launch-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 8px 0 5px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.launch-download span { font: 12px var(--mono); color: var(--muted); }
+.launch-guide { font-size: 14px; }
+.launch-controls { min-width: 0; }
+.launch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--muted);
+  min-height: 42px;
+  padding: 6px;
+}
+.launch button:focus-visible, .launch summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.launch button:hover { color: var(--green); }
+.launch-os {
+  display: flex;
+  gap: clamp(14px, 2.6vw, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.launch-os button { padding-inline: 1px; margin-bottom: -1px; border-bottom: 2px solid transparent; }
+.launch-os button[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
+.launch #run-platform { font: 12px/1.5 var(--mono); color: var(--muted); margin: 12px 0 22px; }
+.launch-mode { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+.launch-mode button { border-radius: 24px; padding-inline: 15px; min-height: 38px; }
+.launch-mode button:hover { background: #e6ece5; }
+.launch-mode button[aria-pressed="true"] { background: var(--green); color: white; }
+.launch-cmd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #e9eee5;
+  border-radius: 10px;
+  padding: 10px 10px 10px 18px;
+}
+.launch code { font: 0.92em/1.55 var(--mono); overflow-wrap: anywhere; }
+.launch-cmd code { user-select: all; min-width: 0; font-size: 14px; }
+.launch-cmd button { background: var(--paper); color: var(--ink); border-radius: 6px; min-width: 72px; font-size: 13px; }
+.launch-cmd button:hover { background: white; }
+.launch #run-expected { font-size: 15px; margin: 14px 0 24px; color: var(--muted); }
+.launch details { border-top: 1px solid var(--line); font-size: 14px; }
+.launch summary { padding: 13px 0; color: var(--green); font-weight: 600; cursor: pointer; }
+.launch summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.launch details p { margin-bottom: 14px; color: var(--muted); }
+.launch-digest { margin: 0 0 14px; }
+.launch-digest code { font-size: 12px; }
+.launch-feedback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 780px) {
+  .launch { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .launch-intro p { max-width: none; }
+}
+@media (max-width: 480px) {
+  .launch-os { gap: 0; justify-content: space-between; }
+  .launch button { font-size: 13px; }
+  .launch-mode button { padding-inline: 6px; flex: 1; min-height: 44px; }
+  .launch-cmd { padding: 8px 8px 8px 12px; }
+  .launch-cmd code { font-size: 12px; }
+  .launch-download { font-size: 14px; gap: 6px; }
+}

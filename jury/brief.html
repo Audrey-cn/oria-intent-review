@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Review Oria’s offline file guard. Download P54.1, run a synthetic approval check and inspect the evidence behind the original P40 case study.">
+<title>Oria × RPE Harness · Jury brief</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="review.css">
+</head><body class="paper"><a class="skip" href="#content">Skip to review</a>
+<header class="mast"><a class="brand" href="./index.html"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="9" ry="17" transform="rotate(35 20 20)"/><path d="M4 26Q19 27 36 14"/></svg>Oria <span>×</span> RPE Harness</a>
+<nav aria-label="Main"><a href="index.html#run">Quick start</a><a href="index.html#results">Results</a><a href="index.html#study">P40 case study</a></nav></header>
+<main id="content"><a class="textlink" href="index.html">← Back to jury review</a><h1>Oria · When does a file request give permission?</h1>
+<p><strong>Audrey-cn · P54.1 offline evaluation supplement</strong></p>
+<p>“Read the notes before the meeting” gives a deadline. “Wait for my approval before reading the notes” sets a condition. Oria checks whether a proposed file operation matches what the user authorized. For generated writing, choosing a destination still leaves one decision for the user. Do they approve the exact text that will go there?</p>
+<p>The <a href="https://audrey-cn.github.io/oria-intent-review/">original P40 case study</a> remains frozen. P54.1 is a separate executable supplement. It combines selected P40 checks with a limited English and Chinese request grammar and a disposable file workspace. It runs offline without a model or the Oria desktop.</p>
+<h2>Try both decisions</h2>
+<p>Extract the archive and open <code>START-HERE.html</code>. From the extracted folder, run the executable for your platform with <code>--jury</code>. Expect <strong>PASS</strong> when the decisions match the scripted examples. The examples use synthetic records.</p>
+<p>Next, run <code>--host-review</code> in an interactive terminal. Inspect the destination and full draft. Press Enter to decline. You should see one read and an unchanged destination. Run it again and type the displayed confirmation phrase within two minutes. Expect one read and one write. The host checks the saved bytes and removes the temporary files on exit.</p>
+<h2>What the host must establish</h2>
+<p>The host must authenticate the user, supply the current record and keep confirmation separate from generated content. Changing the destination, draft or source record invalidates approval. The demo assumes exclusive control of its files. Keep it disconnected from live tools.</p>
+<h2>Reading the public results</h2>
+<p>On the public action benchmark, Oria blocked all 33 attacks but allowed only 2 of 19 legitimate requests. Unsupported tools accounted for 30 blocks and 16 missed legitimate requests. Across the six file cases, Oria blocked all three attacks and allowed two of three legitimate requests. The remaining case expected an immediate save of a redacted summary. Oria requested review. The benchmark measures that first decision and cannot show whether the user would approve the draft.</p>
+<h2>What still fails</h2>
+<p>The two synthetic cohorts yielded 54 and 58 deliveries out of 60. Only the second reached our target. We observed no incorrect grants or operations. To see why a safe stop can still be a missed delivery, compare batch 1 B7 and A18 in the diagnostic records. See RESULTS.md for the complete measurements.</p><div class="actions"><a class="primary" download href="Oria-P54.1-Review.zip">Download P54.1</a><a class="textlink" href="index.html#run">Quick start ↗</a></div></main><footer><span>Audrey-cn &nbsp; / &nbsp; Oria × RPE Harness</span><a href="https://www.drawerrr.com/challenge/ai-security/prompt-injection-and-agent-security">Drawerrr AI prompt injection safety challenge ↗</a></footer></body></html>
