@@ -3,9 +3,9 @@
   const panel = document.querySelector('#run.launch');
   if (!panel) return;
   const platforms = {
-    mac: ['./macos-arm64/oria-p54', 'Apple silicon · Ad hoc signed developer build'],
-    win: ['.\\windows-x86_64\\oria-p54.exe', 'Windows 11 x64 · PowerShell · Unsigned developer build'],
-    linux: ['./linux-x86_64/oria-p54', 'Linux x64 · Tested on Ubuntu 24.04 under WSL'],
+    mac: ['./macos-arm64/oria-p55', 'Apple silicon · Ad hoc signed developer build'],
+    win: ['.\\windows-x86_64\\oria-p55.exe', 'Windows 11 x64 · PowerShell · Unsigned developer build'],
+    linux: ['./linux-x86_64/oria-p55', 'Linux x64 · Tested on Ubuntu 24.04 under WSL'],
     py: ['python -IB candidate.py', 'CPython 3.12 · Standard library only']
   };
   const outcomes = {

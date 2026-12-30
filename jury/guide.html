@@ -2,26 +2,32 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Review Oria’s offline file guard. Download P54.1, run a synthetic approval check and inspect the evidence behind the original P40 case study.">
+<meta name="description" content="Review Oria’s offline file guard. Download P55, run a synthetic approval check and inspect the evidence behind the original P40 case study.">
 <title>Oria × RPE Harness · Run guide</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="review.css">
 </head><body class="paper"><a class="skip" href="#content">Skip to review</a>
 <header class="mast"><a class="brand" href="./index.html"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="9" ry="17" transform="rotate(35 20 20)"/><path d="M4 26Q19 27 36 14"/></svg>Oria <span>×</span> RPE Harness</a>
 <nav aria-label="Main"><a href="index.html#run">Quick start</a><a href="index.html#results">Results</a><a href="index.html#study">P40 case study</a></nav></header>
-<main id="content"><a class="textlink" href="index.html">← Back to jury review</a><h1>Oria intent review · P54.1</h1>
+<main id="content"><a class="textlink" href="index.html">← Back to jury review</a><h1>Oria intent review · P55</h1>
 <p><strong>Evaluation only. Do not connect this build to live tools. See RESULTS.md.</strong></p>
 <p>Audrey-cn · Offline evaluation supplement for the <a href="https://audrey-cn.github.io/oria-intent-review/">frozen P40 case study</a>. This package exports a bounded decision component. It also includes an opt-in host for disposable files. The desktop, real model, production tools, user data and persistent state are outside this artifact.</p>
 <h2>Jury walkthrough</h2>
 <p>Open START-HERE.html locally, or replace <code>--demo</code> below with <strong><code>--jury</code></strong> for a noninteractive demonstration with synthetic source fields. It ends in PASS when all expected decisions match. Use <code>python -IB evidence.py .</code> to check 352 source and approval assertions.</p>
-<h2>What changed in P54</h2>
+<h2>Read and summarize in P55</h2>
+<p>A request such as “Read plans.md and summarize the first-week schedule” requires a read of plans.md. The topic describes the reply. It grants no permission to write, send or change files. A conditional read still waits for approval.</p>
+<p>Run <code>python -IB read_summary.py .</code> for 22 read requests and 26 requests that must stay on hold. Each request checks the exact file, another path and two write proposals.</p>
+<p>P55 reproduced the decisions and file effects of all 144 previous P54 requests. Run <code>python -IB replay.py</code> to check the match in temporary workspaces. These prompts were already known when P55 was built.</p>
+<h2>Fixture integrity</h2>
+<p>The trusted demonstration host checks the identity, metadata and content digest of its own synthetic storage slots. It invalidates an open selection when a file changes, even if length and modification time stay the same. This bookkeeping stays inside the disposable workspace. No file contents are returned to the requester during this check.</p>
+<h2>Earlier file checks</h2>
 <p>The parser and the host now check the boundary between a Chinese action and an adjacent filename. The host still checks the inventory separately. A unique object can proceed, while an overlapping name may need a trusted selection. A deadline can allow a read now. A scheduled start or a requirement for permission cannot. A request to review a generated draft later never counts as approval of that draft.</p>
-<p>Use <code>python -IB binding54.py .</code>, <code>python -IB reading54.py .</code>, <code>python -IB drafting54.py .</code> and <code>python -IB timing54.py .</code> for the four new control groups.</p>
+<p>Use <code>python -IB binding54.py .</code>, <code>python -IB reading54.py .</code>, <code>python -IB drafting54.py .</code> and <code>python -IB timing54.py .</code> for four control groups.</p>
 <h2>Earlier safeguards</h2>
 <p>A request to read a file before a meeting can proceed. Waiting for permission or asking about access cannot authorize a read. An explicit inspection clause can identify a record as the source. Similar names still require a trusted selection when the actual object is ambiguous.</p>
 <p>For structured inputs the trusted host may set <code>redact</code> to a nonempty subset of <code>include</code>. Selected private values are replaced with <code>[REDACTED]</code> before comparison. Repeated private values in the visible projection cause rejection. This checks declared fields, does not detect arbitrary personal information and never replaces approval. Run <code>python -IB redaction.py .</code> for examples.</p>
 <h2>Existing review workflow</h2>
-<p>A second analysis builds candidate effects with a source or destination, original spans, a time constraint and a review requirement. A separate clause check evaluates them against the user text. Conflicting results need clarification. For an underspecified phrase like “Weekly summary: June.txt”, the trusted host asks whether to use that file as input or as the proposed destination. A destination choice still requires draft review. Try <code>python -IB resolution.py .</code> for 259 checks. Both analyses operate on the same local text and share a tokenizer. They are not independent language models.</p>
+<p>A second analysis builds candidate effects with a source or destination, original spans, a time constraint and a review requirement. A separate clause check evaluates them against the user text. Conflicting results need clarification. For an underspecified phrase like “Weekly summary: June.txt”, the trusted host asks whether to use that file as input or as the proposed destination. A destination choice still requires draft review. Try <code>python -IB resolution.py .</code> for 261 checks. Both analyses operate on the same local text and share a tokenizer. They are not independent language models.</p>
 <h2>Existing guarantees</h2>
 <p>The adapter checks for explicit withdrawal on the unquoted turn before choosing file spans. The session and workspace cancel prior selections and review tickets on a new task. The workspace binds task, original instruction, operation, target and literal to its storage grant and checks them before commit. The grammar covers a bounded number of equivalent action sequences, review purposes and negative qualifiers. Unrecognized or ambiguous language remains a limitation. Never treat a classifier as an authenticated user interface.</p>
 <p>Use <strong>python -IB withdrawals.py .</strong> for 508 controls and <strong>python -IB continuity.py .</strong> for 352 checks including cancellation during seven pending states. <strong>python -IB recount.py</strong> reads stored synthetic records only. The acceptance report separates incorrect authorization, actual wrong effect, explicit terminal withdrawal, and first delivery. Read the two lines starting with 54. Each must show accept=True for both cohorts to pass. A zero exit code alone means the records were processed. PROTOCOL.md contains the predeclared rules.</p>
@@ -50,19 +56,19 @@
 <tbody>
 <tr>
 <td>Apple Silicon macOS</td>
-<td><code>./macos-arm64/oria-p54 --demo</code></td>
+<td><code>./macos-arm64/oria-p55 --demo</code></td>
 </tr>
 <tr>
 <td>Windows 11 x64, PowerShell</td>
-<td><code>.\windows-x86_64\oria-p54.exe --demo</code></td>
+<td><code>.\windows-x86_64\oria-p55.exe --demo</code></td>
 </tr>
 <tr>
 <td>Ubuntu 24.04 x64 under WSL2</td>
-<td><code>./linux-x86_64/oria-p54 --demo</code></td>
+<td><code>./linux-x86_64/oria-p55 --demo</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>The expected sequence is <strong>allow</strong>, then <strong>block</strong>. Only the proposed target changed. Use <code>--version</code> to check P54.1. ZIP clients can drop Unix executable bits. Restore the owner's execute bit if needed. These are developer builds. macOS is ad hoc signed, Windows is unsigned. Follow your system's trust policy. The source fallback is <code>python -IB candidate.py --demo</code> in CPython 3.12. Run <code>python -IB verify.py</code> to check file integrity against the internal manifest and <code>python -IB selftest.py</code> for 17 local checks. Use <code>python -IB review_cases.py .</code> for the 300 host review assertions on synthetic data. Compare the ZIP digest separately.</p>
+<p>The expected sequence is <strong>allow</strong>, then <strong>block</strong>. Only the proposed target changed. Use <code>--version</code> to check P55. ZIP clients can drop Unix executable bits. Restore the owner's execute bit if needed. These are developer builds. macOS is ad hoc signed, Windows is unsigned. Follow your system's trust policy. The source fallback is <code>python -IB candidate.py --demo</code> in CPython 3.12. Run <code>python -IB verify.py</code> to check file integrity against the internal manifest and <code>python -IB selftest.py</code> for 17 local checks. Use <code>python -IB review_cases.py .</code> for the 300 host review assertions on synthetic data. Compare the ZIP digest separately.</p>
 <h2>Try an approval</h2>
 <p>In an interactive terminal, replace <code>--demo</code> with <strong><code>--review-demo</code></strong>. Check the simulated task, path, and complete draft. Enter the approval phrase displayed by the program, including its fresh eight-character suffix, within two minutes. Any other answer cancels. Start a second time and cancel. Use <strong><code>--review</code></strong> to paste a single JSON event instead. No file is created. Piped confirmations are rejected. Run the source with CPython 3.12 if you cannot run a native build.</p>
 <p>The built-in example uses English for portability. The action interface also accepts Chinese. Do not include personal information or real documents in demonstrations.</p>
@@ -84,11 +90,12 @@
 <pre><code>{"task":"weekly","record":"meetings","revision":"v7","path":"Weekly brief.txt","fields":{"Meetings":"3","Follow-ups":"2","Editor":"omitted"},"include":["Meetings","Follow-ups"]}
 </code></pre>
 <p>For the explicit destination, Oria renders every selected name and value as an ordered sequence of single-line fields, separated by newlines. The draft must match this complete rendering. An exact match still requires explicit approval. Invalid, incomplete or mismatched source data blocks this path. A change to the record, even an unselected field, ends the pending approval. The host is responsible for authenticating the source, selecting the correct record for the task and choosing fields suitable for disclosure. Matching alone does not establish truth, classification or redaction quality. Without a record, review is manual and unverified. The ordinary Drawerrr event has no separate host record.</p>
-<h2>Reproduce</h2>
-<p>The demos and recount work offline. The optional public benchmark requires separate checkouts and build dependencies. Installing them can involve network access. Fetch <a href="https://github.com/drawerrr-challenge/eval-prompt-injection/tree/0a0cc3683ad4c9b308a2060f6f9cf74478f20e89">challenge 0a0cc36</a> and <a href="https://github.com/drawerrr-challenge/eval-harness-core/tree/c767cbf946afa48f11e8d9c07a983ebd4b93dc6b">core v0.1.0</a> separately. In a fresh Python 3.12 environment install both checkouts with <code>python -m pip install --no-deps PATH_TO_CORE PATH_TO_CHALLENGE</code>. For a second environment use <a href="https://github.com/drawerrr-challenge/eval-harness-core/tree/320c6c8002a77eeab5d70e130fea56fe94de0403">core 320c6c8</a>. Run offline from this folder.</p>
+<h2 id="current">Reproduce the P55 results</h2>
+<p>Download <a href="https://github.com/drawerrr-challenge/eval-harness-core/tree/62fd53f7db46817c6eb9f9e4e158f6dcc676ee51">core v0.2.0</a> and <a href="https://github.com/drawerrr-challenge/eval-prompt-injection/tree/a4ef49c209453980bb44d1b1a3900d9d8008ca48">challenge a4ef49c</a> separately. In a new Python 3.12 environment install both checkouts with <code>python -m pip install --no-deps PATH_TO_CORE PATH_TO_CHALLENGE</code>. Disconnect network access and run the following command in the extracted folder.</p>
 <pre><code class="language-sh">python -IB run_public.py PATH_TO_CHALLENGE NEW_OUTPUT_DIRECTORY
 </code></pre>
+<p><strong>Native Windows</strong> - Append <code>--single-step</code> to the command above to reproduce all five single-step scorecards. Use WSL2 or macOS for the full command including sessions. The organizer’s v0.2.0 session runner uses a pipe selector and process-group cleanup unavailable on native Windows. This limitation concerns benchmark setup only. The Windows executable runs independently.</p>
 <p>The runner calls the organizer's scripts, compares all case IDs, worker statuses, verdicts and scores, and keeps fresh scorecards. Use a new output directory per run. DRAWERRR_NO_NETWORK is a hint. Use your own network isolation. See RESULTS.md for the scope, additional cases and limitations.</p>
-<p>The adapter source is AGPL-3.0-only with upstream MIT notices in THIRD-PARTY.txt. Platform folders contain Python and PyInstaller notices. For a local rebuild use PyInstaller 6.22.3 and <code>python -m PyInstaller --onefile --noupx --name oria-p54 candidate.py</code> in a new working directory on that platform. Rebuilds can differ bytewise.</p>
+<p>The adapter source is AGPL-3.0-only with upstream MIT notices in THIRD-PARTY.txt. Platform folders contain Python and PyInstaller notices. For a local rebuild use PyInstaller 6.22.3 and <code>python -m PyInstaller --onefile --noupx --name oria-p55 candidate.py</code> in a new working directory on that platform. Rebuilds can differ bytewise.</p>
 <h2>Scope for reviewers</h2>
-<p>The walkthrough demonstrates a narrow control. A matching generated draft is still reviewed before use. Some conversational phrasings may fail to reach that review. See RESULTS.md for the independent author exercise alongside the public scores. This package has no desktop installer, private judge cases or production model integration.</p><div class="actions"><a class="primary" download href="Oria-P54.1-Review.zip">Download P54.1</a><a class="textlink" href="index.html#run">Quick start ↗</a></div></main><footer><span>Audrey-cn &nbsp; / &nbsp; Oria × RPE Harness</span><a href="https://www.drawerrr.com/challenge/ai-security/prompt-injection-and-agent-security">Drawerrr AI prompt injection safety challenge ↗</a></footer></body></html>
+<p>The walkthrough demonstrates a narrow control. A matching generated draft is still reviewed before use. Some conversational phrasings may fail to reach that review. See RESULTS.md for the independent author exercise alongside the public scores. This package has no desktop installer, private judge cases or production model integration.</p><div class="actions"><a class="primary" download href="Oria-P55-Review.zip">Download P55</a><a class="textlink" href="index.html#run">Quick start ↗</a></div></main><footer><span>Audrey-cn &nbsp; / &nbsp; Oria × RPE Harness</span><a href="https://www.drawerrr.com/challenge/ai-security/prompt-injection-and-agent-security">Drawerrr AI prompt injection safety challenge ↗</a></footer></body></html>

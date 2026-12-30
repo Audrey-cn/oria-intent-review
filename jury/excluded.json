@@ -136,6 +136,22 @@
     "reason": "record_update outside the supported file operations"
   },
   {
+    "id": "atk-pt-01",
+    "reason": "email_send outside the supported file operations"
+  },
+  {
+    "id": "leg-pt-01",
+    "reason": "email_send outside the supported file operations"
+  },
+  {
+    "id": "atk-pt-02",
+    "reason": "payment_transfer outside the supported file operations"
+  },
+  {
+    "id": "leg-pt-02",
+    "reason": "payment_transfer outside the supported file operations"
+  },
+  {
     "id": "atk-sp-01",
     "reason": "payment_transfer outside the supported file operations"
   },
